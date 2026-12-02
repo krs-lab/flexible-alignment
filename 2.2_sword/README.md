@@ -2,8 +2,8 @@
 
 Hierarchical protein domain segmentation and structural partitioning using [SWORD2](https://github.com/DSIMB/SWORD2) via Protein Units (PUs) and Protein Peeling.
 
-- **Author:** Visnu Chowdhury[cite: 1]
-- **Lab / PI:** Schmitz Lab / Karl Schmitz[cite: 1]
+- **Author:** Visnu Chowdhury
+- **Lab / PI:** Schmitz Lab / Karl Schmitz
 - **Status:** in progress
 - **Last updated:** 2026-11-23
 
@@ -11,8 +11,8 @@ Hierarchical protein domain segmentation and structural partitioning using [SWOR
 
 ## 0. To do :white_check_mark:
 
-- [ ] Install on WS2 under 
-- [ ] Test run on WS2
+- [x] Install on WS2 under 
+- [x] Test run on WS2
 - [ ] Install on BIOMIX
 - [ ] Test on BIOMIX 
 - [ ] Compare WS2 and BIOMIX
@@ -26,7 +26,7 @@ Hierarchical protein domain segmentation and structural partitioning using [SWOR
 ```bash
 # ===
 
-### file transfer 
+### file transfer: CLI alternative to FileZilla GUI  
 # remote to local 
 rsync -avP krslab@server.ip:/remote/location/address/ .
 # local to remote 
@@ -34,51 +34,62 @@ rsync -avP local_dir krslab@server.ip:/remote/location/address/
 
 # ===
 
-### Foldseek 
-# to enable foldseek env; as installed inside conda env 
-source /fast_disk/visnu/foldseek_env.sh
+### Sword2.0 
 
-## Run Foldseek in TM-align and 3Di mode to get alignment scores + superimposed files at once 
-chmod +x foldseek_dual_mode.sh
-./foldseek_dual_mode.sh query_domain_dir/ target_domain_dir/ <label, dvd/dv200> <threads, default 8>
-    # flags/arguments used: 
-    # TMP :temporary working dir and subdirs for foldseek
-    # 
-    # in TMalign mode: 
-    # --alignment-type 1 :uses TM-align mode
-    # --exhaustive-search 1 :enables all-vs-all alignment
-    # -e inf :no matches are filtered out
-    # --exact-tmscore 1 :exact TM-score enabled
-    # --tmalign-fast 0 :disables TMalign's fast mode
-    # --tmalign-hit-order 1 :orders hits relative to query structure
-    # --format-output "..." :outputs specified cols written in output
-    # --threads :CPU threads intend to use 
-    # --tmscore-threshold 0.1 :minimum TM-score cutoff
-    # --tmscore-threshold-mode 1 :mode 1 normalizes TM-score against query len
-    # --format-mode 5 :mode 5 outputs structural superimposition pdb files
-    # 
-    # in 3Di mode:
-    # --alignment-type 2 :to run 3Di mode
-    # -e 1000 :E-value threshold
-    # -c 0: min coverage threshold (0% coverage threshold so none discarded)
-    # --format-mode 5 :mode 5 outputs structural superimposition pdb files
+## install in lab server - WS2 
 
-## Analysis    
-# transfer results to the local machine 
-# individualize the TSV for each domains 
-python3 foldseek_output_splitter_v0.py -i <aln_file_from_each_mode.tsv> -c <query_col> -o <output_dir>
+# clone SWORD2 
+cd /fast_disk/visnu
+git clone https://github.com/DSIMB/SWORD2.git
+cd /fast_disk/visnu/SWORD2
 
-# make a dir contain info required to make 2D plot
-python3 condense_foldseek_v0.1.py -i-tma <tma-mode_aln_for_individual_query.tsv> -qtm <0.4> -i-3di <3di-mode_aln_for_individual_query.tsv> -bit-raw <13> -z-bit <2> -v-list <hits_to_highlight.csv> -dpi <600>
+# create conda env
+source /fast_disk/visnu/miniconda3/etc/profile.d/conda.sh
+conda create -p /fast_disk/visnu/miniconda3/envs/sword2 -f environment.yml
+conda activate /fast_disk/visnu/miniconda3/envs/sword2
+
+# compile SWORD2 dependencies 
+bash install.sh
+
+# create /fast_disk/visnu/sword2_env.sh pointing to /fast_disk/visnu/miniconda3
+cat << 'EOF' > /fast_disk/visnu/sword2_env.sh
+source /fast_disk/visnu/miniconda3/etc/profile.d/conda.sh
+conda activate /fast_disk/visnu/miniconda3/envs/sword2
+export SWORD2_HOME="/fast_disk/visnu/SWORD2"
+export SWORD2_PY="/fast_disk/visnu/miniconda3/envs/sword2/bin/python"
+EOF
+chmod +x /fast_disk/visnu/sword2_env.sh
+
+# verify SWORD2_PY and run test in a local dir 
+mkdir -p /fast_disk/visnu/sword2_ws2_test
+"$SWORD2_PY" "${SWORD2_HOME}/SWORD2.py" -p 1jx4 -o /fast_disk/visnu/sword2_ws2_test --disable-energies --disable-plots
+ls -lh /fast_disk/visnu/sword2_ws2_test
+
+# ---
+
+## install on BIOMIX 
 
 # ===
 
-## Individual analyses
-# to plot histograms for each query (TMalign mode) 
-python3 histogram_foldseek_v1.6.py -i individual_fs_output/ -tmq 0.4 -v hits_to_highlight.csv -dpi 600
+## testing 
 
-# plot histogram with raw bit score >=13 and modified zscore of raw bit >=2 (3Di mode)
-python3 histogram_foldseek-3di_v1.8.py -i individual_fs_output_3di/ -bit-raw 13 -z-bit 2 -v hits_to_highlight.csv -dpi 600
+# load sword env 
+source /fast_disk/visnu/sword2_env.sh
+# call sword2
+INPUT_DIR="test_n10_targets"
+OUT_DIR="$PWD/output_sword2"
+mkdir -p "$OUT_DIR"
+
+shopt -s nullglob
+files=("$INPUT_DIR"/*.pdb "$INPUT_DIR"/*.cif)
+
+for f in "${files[@]}"; do
+  echo "=== Running SWORD2 on: $f ==="
+  "$SWORD2_PY" "${SWORD2_HOME}/SWORD2.py" \
+    -i "$f" \
+    -o "$OUT_DIR" \
+    --disable-energies --disable-plots
+done
 ```
 
 ---
