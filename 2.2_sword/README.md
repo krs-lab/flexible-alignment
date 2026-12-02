@@ -71,12 +71,12 @@ ls -lh /fast_disk/visnu/sword2_ws2_test
 
 # ===
 
-## testing 
+## Running on lab server 
 
 # load sword env 
 source /fast_disk/visnu/sword2_env.sh
 # call sword2
-INPUT_DIR="test_n10_targets"
+INPUT_DIR="pdb_containing_dir"
 OUT_DIR="$PWD/output_sword2"
 mkdir -p "$OUT_DIR"
 
