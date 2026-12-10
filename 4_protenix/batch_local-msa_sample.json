@@ -1,0 +1,146 @@
+[
+  {
+    "name": "gfp_jellyfish__PI3P",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAA",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/gfp_jellyfish.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCC(=O)OC[C@@H](COP(=O)(O)O[C@H]1[C@@H]([C@H]([C@@H]([C@H]([C@H]1O)OP(=O)(O)O)O)O)O)OC(=O)CCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "gfp_jellyfish__PI4P",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAA",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/gfp_jellyfish.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)OC1[C@@H]([C@H](C([C@H]([C@H]1O)O)OP(=O)(O)O)O)O)OC(=O)CCCCCCCCCCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "gfp_jellyfish__PI45P2",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAA",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/gfp_jellyfish.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCC(=O)OC[C@@H](COP(=O)(O)O[C@H]1[C@@H]([C@H]([C@@H]([C@H]([C@H]1O)OP(=O)(O)O)OP(=O)(O)O)O)O)OC(=O)CCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "gfp_jellyfish__PI",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAA",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/gfp_jellyfish.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)OC1[C@@H]([C@H](C([C@H]([C@H]1O)O)O)O)O)OC(=O)CCCCCCCCCCCCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "lpg2529_l4h__PI3P",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "HWTSIIPDAIFTSKLTDKEEKLLDMLERMQSEYGSKELGVEKYSSISDWLSDLMKQIELIKTSPTAVTKQKEIELFFQLLAKATPKLASEPALRMSLGTLFSNFL",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/lpg2529_l4h.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCC(=O)OC[C@@H](COP(=O)(O)O[C@H]1[C@@H]([C@H]([C@@H]([C@H]([C@H]1O)OP(=O)(O)O)O)O)O)OC(=O)CCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "lpg2529_l4h__PI4P",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "HWTSIIPDAIFTSKLTDKEEKLLDMLERMQSEYGSKELGVEKYSSISDWLSDLMKQIELIKTSPTAVTKQKEIELFFQLLAKATPKLASEPALRMSLGTLFSNFL",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/lpg2529_l4h.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)OC1[C@@H]([C@H](C([C@H]([C@H]1O)O)OP(=O)(O)O)O)O)OC(=O)CCCCCCCCCCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "lpg2529_l4h__PI45P2",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "HWTSIIPDAIFTSKLTDKEEKLLDMLERMQSEYGSKELGVEKYSSISDWLSDLMKQIELIKTSPTAVTKQKEIELFFQLLAKATPKLASEPALRMSLGTLFSNFL",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/lpg2529_l4h.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCC(=O)OC[C@@H](COP(=O)(O)O[C@H]1[C@@H]([C@H]([C@@H]([C@H]([C@H]1O)OP(=O)(O)O)OP(=O)(O)O)O)O)OC(=O)CCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "lpg2529_l4h__PI",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "HWTSIIPDAIFTSKLTDKEEKLLDMLERMQSEYGSKELGVEKYSSISDWLSDLMKQIELIKTSPTAVTKQKEIELFFQLLAKATPKLASEPALRMSLGTLFSNFL",
+          "count": 1,
+          "unpairedMsaPath": "/home/krslab/projects/visnu/testTube/24_proteinx-docking_local-dock-test/local_protenix_run_2026-12-09/make_batch_json_2026-12-09/msa_files/lpg2529_l4h.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCCCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)OC1[C@@H]([C@H](C([C@H]([C@H]1O)O)O)O)O)OC(=O)CCCCCCCCCCCCCCCCC",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

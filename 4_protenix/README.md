@@ -26,26 +26,28 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 ## 1. Log
 
 ```bash
-## install on WS2 (lab server)
-# 1. Navigate to your target directory
+### INSTALL
+
+## on WS2 (lab server)
+# navigate to target directory 
 cd /fast_disk/visnu
 
-# 2. Download and install Miniconda silently into /fast_disk/visnu/miniconda3
+# download and install miniconda into /fast_disk/visnu/miniconda3
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O miniconda.sh
 bash miniconda.sh -b -p /fast_disk/visnu/miniconda3
 rm miniconda.sh
 
-# 3. Create a clean Python 3.11 environment named protenix_env
+# create clean Python 3.11 environment named protenix_env
 /fast_disk/visnu/miniconda3/bin/conda create -n protenix_env python=3.11 -y
 
-# 4. Clone the Protenix repository
+# clone protenix repository
 git clone https://github.com/bytedance/Protenix.git
 cd Protenix
 
-# 5. Perform an editable installation using the environment's explicit pip binary
+# perform an editable installation using the environment's explicit pip binary
 /fast_disk/visnu/miniconda3/envs/protenix_env/bin/pip install -e .
 
-# verifying 
+# verifying protinex status 
 /fast_disk/visnu/miniconda3/envs/protenix_env/bin/python -c "
 import torch
 import protenix
@@ -103,7 +105,8 @@ squeue -u pritom
 
 # ===
 
-### Protenix: Test run 
+### PROTENIX RUN: MSA with colabfold server: remote
+
 # Prepare JSON file: 
     # containing ligand chemical strucgture and domain AA residues 
 
@@ -147,6 +150,40 @@ PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
     # /absolute/path/of/protenix :skips path lookup and to use the working version 
 # check progress
 tail -f protenix.log
+
+# ---
+
+### PROTENIX RUN: MSA with colabfold search: local (BIOMIX)
+
+# make multifasta file
+
+# make slurm script to submit MSA job on BIOMIX 
+    # to stick to the submission dir to read and write 
+    sed -i 's|^SCRIPT_DIR=.*|SCRIPT_DIR="${SLURM_SUBMIT_DIR:-$PWD}"|' submit_msa_locally_biomix.slurm
+    
+    # submit the job 
+    sbatch submit_msa_locally_biomix_v0.slurm
+
+# check msa run/completion status 
+    sacct -j <jobid> --format=JobID,State,ExitCode,Elapsed,MaxRSS
+    # look for status "completed" & exit code "0.0", suggestive of clean run 
+
+# make JSON script for protenix engine 
+    # put the following dirs/files in same dir as the python script: fasta-seq, msa-files, ligands_smiles.tsv
+    # call the script like this 
+    python3 make_json_input_v1.py --fasta-dir ./fastas --ligands ./ligands_smiles.tsv --msa-dir ./msa_files -o batch.json
+
+# activate env and call protenix
+    # activate protenix env with 
+    source /fast_disk/visnu/miniconda3/bin/activate protenix_env
+    # call protenix engine in no hang-up mode like before  
+    PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
+        /fast_disk/visnu/miniconda3/envs/protenix_env/bin/protenix pred \
+        -i batch.json \
+        -o ./protenix_out \
+        --seeds 101 \
+        > protenix.log 2>&1 &
+     
 
 # ===
 
