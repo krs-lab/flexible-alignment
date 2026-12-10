@@ -4,8 +4,8 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 - **Author:** Visnu
 - **Lab / PI:** Schmitz Lab/ Karl Schmitz
-- **Status:** testing
-- **Last updated:** YYYY-MM-DD
+- **Status:** in-progress
+- **Last updated:** 2026-12-10 
 
 ---
 
@@ -13,10 +13,10 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 - [x] Reboot server and confirm GPU works
 - [x] Install on lab server (WS2) 
-- [ ] Test run on WS2 
+- [x] Test run on WS2: MSA remote 
+- [x] Test run on WS2: MSA local (colabfold_db)
 - [x] Install on HPC cluster (BIOMIX)
 - [ ] Test run on BIOMIX
-- [ ] Install on HPC cluster + test run 
 - [ ] Decide: lab server or HPC for the full batch
 - [ ] Run batch
 - [ ] Summarise ipTM and pick domains for bench validation
