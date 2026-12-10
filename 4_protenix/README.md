@@ -102,7 +102,7 @@ protenix --help
 sbatch /home/pritom/schmitzLab/tools/run_protenix.sbatch
 squeue -u pritom
 
-
+# ===
 # ===
 
 ### PROTENIX RUN: MSA with colabfold server: remote
@@ -185,6 +185,7 @@ tail -f protenix.log
         > protenix.log 2>&1 &
      
 
+# ===
 # ===
 
 ### Protenix: Interpretation 
