@@ -147,6 +147,8 @@ python3 ligand_checker_v0.py -o ligands_smiles.tsv -n trimmed_headgroups_out.tsv
 
 ```
 
+Protenix complete local run, with `colabfold_db` on BIOMIX through `MMseq2`. 
+
 ```bash 
 
 ### PROTENIX RUN: MSA with colabfold server: remote
