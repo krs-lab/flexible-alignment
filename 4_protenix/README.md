@@ -111,6 +111,8 @@ sbatch /home/pritom/schmitzLab/tools/run_protenix.sbatch
 squeue -u pritom
 ```
 
+Trimming ligand (for this case, removing the fatty acid tails).
+
 ```bash 
 
 # ========================================
