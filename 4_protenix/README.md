@@ -11,7 +11,6 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 ## 0. To do
 
-- [x] Reboot server and confirm GPU works
 - [x] Install on lab server (WS2) 
 - [x] Test run on WS2: MSA remote 
 - [x] Test run on WS2: MSA local (colabfold_db)
@@ -26,9 +25,15 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 ## 1. Log
 
 ```bash
-### INSTALL
 
-## on WS2 (lab server)
+# ========================================
+#   INSTALL
+# ========================================
+
+# ----------------------------------------
+#   WS2 (lab server)
+# ----------------------------------------
+
 # navigate to target directory 
 cd /fast_disk/visnu
 
@@ -55,9 +60,10 @@ print('CUDA Available:', torch.cuda.is_available())
 print('Protenix Path:', protenix.__file__)
 "
 
-# ---
+# ----------------------------------------
+#   BIOMIX 
+# ----------------------------------------
 
-## install on BIOMIX 
 # Set up local directory structure
 mkdir -p /home/pritom/schmitzLab/tools
 cd /home/pritom/schmitzLab/tools
@@ -101,9 +107,43 @@ protenix --help
 
 sbatch /home/pritom/schmitzLab/tools/run_protenix.sbatch
 squeue -u pritom
+```
 
-# ===
-# ===
+```bash 
+
+# ========================================
+#   Ligand trimming (Fatty acid chains)
+# ========================================
+
+# ----------------------------------------
+#    Install ligand trimming tool
+# ----------------------------------------
+
+# activate virtual python env 
+source /home/visnu/venvPyAnalysis/bin/activate
+
+# install rdkit 
+pip install rdkit
+
+# conf rdkit is functional 
+python3 -c "from rdkit import Chem; print('OK')"
+
+# running the script
+python3 pip_trimmer_v0.py -s ligands_smiles.tsv
+
+
+# ----------------------------------------
+#    Check ligand trimming stat
+# ----------------------------------------
+
+# compare original and trimmed ligands 
+python3 ligand_checker_v0.py -o ligands_smiles.tsv -n trimmed_headgroups_out.tsv --out-img ligand_checks.png
+
+# manual check with GUI tools: https://pubchem.ncbi.nlm.nih.gov//edit3/index.html
+
+```
+
+```bash 
 
 ### PROTENIX RUN: MSA with colabfold server: remote
 
@@ -183,7 +223,35 @@ tail -f protenix.log
         -o ./protenix_out \
         --seeds 101 \
         > protenix.log 2>&1 &
-     
+
+# get ipTM scores: from inside protenix_out/ 
+
+python3 -c '
+import csv, json, pathlib
+
+root = pathlib.Path(".")
+rows = []
+
+for p in sorted(root.rglob("*summary_confidence*sample*.json")):
+    d = json.loads(p.read_text())
+    rows.append({
+        "file": str(p.relative_to(root)),
+        "iptm": d.get("iptm"),
+        "ranking_score": d.get("ranking_score"),
+        "has_clash": d.get("has_clash"),
+        "chain_iptm": json.dumps(d.get("chain_iptm")),
+        "chain_pair_iptm": json.dumps(d.get("chain_pair_iptm")),
+    })
+
+out = pathlib.Path("all_iptm_scores.csv")
+with out.open("w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["file", "iptm", "ranking_score", "has_clash", "chain_iptm", "chain_pair_iptm"])
+    w.writeheader()
+    w.writerows(rows)
+
+print(f"Wrote {len(rows)} rows to {out}")
+'     
+
 
 # ===
 # ===
