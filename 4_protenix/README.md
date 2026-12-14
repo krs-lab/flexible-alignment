@@ -24,7 +24,7 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 ## 1. Log
 
-**Install Protenix** on lab server (WS2) and BIOMIX. 
+**Install** Protenix on lab server (WS2) and BIOMIX. 
 
 ```bash
 
@@ -111,7 +111,7 @@ sbatch /home/pritom/schmitzLab/tools/run_protenix.sbatch
 squeue -u pritom
 ```
 
-Trimming ligand (for this case, removing the fatty acid tails).
+**Ligand** trimming (for this case, removing the fatty acid tails).
 
 ```bash 
 
@@ -147,7 +147,7 @@ python3 ligand_checker_v0.py -o ligands_smiles.tsv -n trimmed_headgroups_out.tsv
 
 ```
 
-Protenix full local run, with `colabfold_db` on BIOMIX through `MMseq2`. 
+**Protenix full local** run, with `colabfold_db` on BIOMIX through `MMseq2`. 
 
 ```bash 
 
