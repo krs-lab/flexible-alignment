@@ -132,6 +132,12 @@ pip install rdkit
 # conf rdkit is functional 
 python3 -c "from rdkit import Chem; print('OK')"
 
+# ligand smiles to make ligands_smiles.tsv
+# PI3P: query: phosphatidylinositol 3-phosphate; Compound CID:446005
+# PI4P: query: phosphatidylinositol 4-phosphate; Compound CID:643965
+# PI(4,5)P2: query: phosphatidylinositol 4,5-phosphate; Compound CID:178202108
+# PI (-ve control): query: phosphatidylinositol; Compound CID:15488999
+
 # running the script
 python3 pip_trimmer_v0.py -s ligands_smiles.tsv
 
@@ -178,12 +184,6 @@ sacct -j <jobid> --format=JobID,State,ExitCode,Elapsed,MaxRSS
 # ----------------------------------------
 # 	JSON script for protenix engine 
 # ----------------------------------------
-
-# ligand smiles to make ligands_smiles.tsv
-# PI3P: query: phosphatidylinositol 3-phosphate; Compound CID:446005
-# PI4P: query: phosphatidylinositol 4-phosphate; Compound CID:643965
-# PI(4,5)P2: query: phosphatidylinositol 4,5-phosphate; Compound CID:178202108
-# PI (-ve control): query: phosphatidylinositol; Compound CID:15488999
 
 # put the following dirs/files in same dir as the python script: 
 # 	fasta-seq, msa-files, ligands_smiles.tsv
