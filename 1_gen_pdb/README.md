@@ -11,10 +11,10 @@ AlphaFold2 models (PDB) generated from amino acid sequences with `colabfold_batc
 
 ## 0. To do :white_check_mark:
 
-- [ ] Download AlphaFold2 PDBs with matched UniProt accession 
-- [ ] Generate models with `colabfold_batch` (remote MSA) on BIOMIX
-- [ ] Set up `colabfold_search` (local MSA, `colabfold_db`) on BIOMIX
-- [ ] Run QC on the generated PDBs
+- [x] Download AlphaFold2 PDBs with matched UniProt accession 
+- [x] Generate models with `colabfold_batch` (remote MSA) on BIOMIX
+- [x] Set up `colabfold_search` (local MSA, `colabfold_db`) on BIOMIX
+- [x] Run QC on the generated PDBs
 
 ---
 
@@ -25,11 +25,11 @@ AlphaFold2 models (PDB) generated from amino acid sequences with `colabfold_batc
 ```bash
 
 # ========================================
-#   INSTALL
+#   
 # ========================================
 
 # ----------------------------------------
-#   WS2 (lab server)
+#   
 # ----------------------------------------
 
 # navigate to target directory 
