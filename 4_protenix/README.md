@@ -147,7 +147,7 @@ python3 ligand_checker_v0.py -o ligands_smiles.tsv -n trimmed_headgroups_out.tsv
 
 ```
 
-Protenix complete local run, with `colabfold_db` on BIOMIX through `MMseq2`. 
+Protenix full local run, with `colabfold_db` on BIOMIX through `MMseq2`. 
 
 ```bash 
 
@@ -298,52 +298,6 @@ python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 └── logs/
 ```
 
-## 6. How to run
-
-```bash
-conda activate /fast_disk/visnu/protenix_env
-
-# 1. build inputs
-python scripts/01_make_inputs.py
-
-# 2. run predictions
-bash scripts/02_run_protenix.sh
-
-# 3. collect ipTM and other confidence scores
-python scripts/03_collect_scores.py
-```
-
-Settings used (fill in): seeds `<>`, dtype `<bf16/fp32>`, diffusion samples `<>`, other flags `<>`.
-
-## 7. Outputs
-
-- Predictions: `outputs/<job_name>/seed_<n>/predictions/`
-- Summary table: `results/iptm_summary.csv` (columns: domain, ligand, ipTM, pTM, ranking score, ...)
-
-## 8. Results so far
-
-| Domain | Ligand | ipTM | Notes |
-|---|---|---|---|
-| | | | |
-
-Short interpretation: `<what stands out, what to validate next>`
-
-## 9. Log of what I did
-
-Newest first. One line per commit-worthy step.
-
-- 2026-11-10: 
-
-
-- YYYY-MM-DD: GPU not usable (driver/library mismatch), reboot requested
-- YYYY-MM-DD: ...
-
-## 10. Problems and fixes
-
-| Problem | Fix |
-|---|---|
-| `nvidia-smi` driver/library mismatch | server needs a reboot (admin) |
-| | |
 
 ## 12. References
 
