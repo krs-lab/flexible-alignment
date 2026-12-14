@@ -274,30 +274,6 @@ Quick check that the GPU is visible:
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 
-## 4. Inputs
-
-- Protein domains: `<where the sequences/domain definitions come from, e.g. domain segmentation output>`
-- PIP moieties (ligands): `<how they are specified, e.g. CCD code or SMILES>`
-- Input format: Protenix JSON, one entry per domain/ligand pair
-- Number of jobs: `<N>`
-- Size range (residues): `<min> to <max>`
-
-## 5. Directory layout
-
-```
-.
-├── README.md
-├── inputs/          # JSON files and domain FASTA files
-├── msa/             # precomputed MSAs (if used)
-├── scripts/         # numbered scripts, run in order
-│   ├── 01_make_inputs.py
-│   ├── 02_run_protenix.sh
-│   └── 03_collect_scores.py
-├── outputs/         # predictions (do not commit large files)
-├── results/         # summary tables and plots
-└── logs/
-```
-
 
 ## 12. References
 
