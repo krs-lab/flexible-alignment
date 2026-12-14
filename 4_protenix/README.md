@@ -211,97 +211,12 @@ PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
 
 # protenix will use remote server by default for MSA, if no local files found 
 
-# ----------------------------------------
-# 	get ipTMd: from protenix_out/ 
-# ----------------------------------------
-
-python3 -c '
-import csv, json, pathlib
-
-root = pathlib.Path(".")
-rows = []
-
-for p in sorted(root.rglob("*summary_confidence*sample*.json")):
-    d = json.loads(p.read_text())
-    rows.append({
-        "file": str(p.relative_to(root)),
-        "iptm": d.get("iptm"),
-        "ranking_score": d.get("ranking_score"),
-        "has_clash": d.get("has_clash"),
-        "chain_iptm": json.dumps(d.get("chain_iptm")),
-        "chain_pair_iptm": json.dumps(d.get("chain_pair_iptm")),
-    })
-
-out = pathlib.Path("all_iptm_scores.csv")
-with out.open("w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["file", "iptm", "ranking_score", "has_clash", "chain_iptm", "chain_pair_iptm"])
-    w.writeheader()
-    w.writerows(rows)
-
-print(f"Wrote {len(rows)} rows to {out}")
-'     
-```
-
-```bash 
-    # PI(4,5)P2: 
-        # query: phosphatidylinositol 4,5-phosphate; Compound CID:178202108
-    # PI (-ve control): 
-        # query: phosphatidylinositol; Compound CID:15488999
-
-# running on WS2 (lab server)
-    # initiate protenix env 
-    source /fast_disk/visnu/miniconda3/bin/activate protenix_env
-    # checking GPU status 
-    nvidia-smi
-    # check for JSON batch file in the dir 
-    ls batch.json
-
-# running protenix engine 
-PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
-  /fast_disk/visnu/miniconda3/envs/protenix_env/bin/protenix pred \
-  -i batch.json \
-  -o ./protenix_out \
-  --seeds 101 \
-  > protenix.log 2>&1 &
-    # PYTHONNOUSERSITE=1 :to make Python ignore user site dir 
-    # /absolute/path/of/protenix :skips path lookup and to use the working version 
 # check progress
 tail -f protenix.log
 
-# ---
-
-### PROTENIX RUN: MSA with colabfold search: local (BIOMIX)
-
-# make multifasta file
-
-# make slurm script to submit MSA job on BIOMIX 
-    # to stick to the submission dir to read and write 
-    sed -i 's|^SCRIPT_DIR=.*|SCRIPT_DIR="${SLURM_SUBMIT_DIR:-$PWD}"|' submit_msa_locally_biomix.slurm
-    
-    # submit the job 
-    sbatch submit_msa_locally_biomix_v0.slurm
-
-# check msa run/completion status 
-    sacct -j <jobid> --format=JobID,State,ExitCode,Elapsed,MaxRSS
-    # look for status "completed" & exit code "0.0", suggestive of clean run 
-
-# make JSON script for protenix engine 
-    # put the following dirs/files in same dir as the python script: fasta-seq, msa-files, ligands_smiles.tsv
-    # call the script like this 
-    python3 make_json_input_v1.py --fasta-dir ./fastas --ligands ./ligands_smiles.tsv --msa-dir ./msa_files -o batch.json
-
-# activate env and call protenix
-    # activate protenix env with 
-    source /fast_disk/visnu/miniconda3/bin/activate protenix_env
-    # call protenix engine in no hang-up mode like before  
-    PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
-        /fast_disk/visnu/miniconda3/envs/protenix_env/bin/protenix pred \
-        -i batch.json \
-        -o ./protenix_out \
-        --seeds 101 \
-        > protenix.log 2>&1 &
-
-# get ipTM scores: from inside protenix_out/ 
+# ----------------------------------------
+# 	get ipTM: from protenix_out/ 
+# ----------------------------------------
 
 python3 -c '
 import csv, json, pathlib
@@ -328,33 +243,7 @@ with out.open("w", newline="") as f:
 
 print(f"Wrote {len(rows)} rows to {out}")
 '     
-
-
-# ===
-# ===
-
-### Protenix: Interpretation 
-# tabulate the data 
-cd protenix_out
-python - <<'EOF' > scores.tsv
-import json, glob, os
-print("complex\tsample\trank\tiptm\tptm\tclash\tchain_pair_iptm")
-for f in sorted(glob.glob("*/seed_101/predictions/*summary_confidence*.json")):
-    d = json.load(open(f))
-    name = f.split("/")[0]
-    s = f.split("sample_")[-1].replace(".json","")
-    print(name, s, round(d["ranking_score"],3), round(d["iptm"],3), round(d["ptm"],3),
-          d.get("has_clash"), d.get("chain_pair_iptm"), sep="\t")
-EOF
-# GFP is showing an overall high ipTM with all ligands
-# but for the other PIP binders there is a decreasing trend of ipTMs relative to the negative control 
-
-
 ```
-
-What question is this answering? One or two sentences.
-
-> Example: Which protein domains show high ipTM with PIP moieties, so we can prioritise them for bench validation?
 
 ## 2. Where it runs
 
