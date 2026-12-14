@@ -1,0 +1,5 @@
+name	smiles	formula	unassigned_chiral
+PI3P	O=P(O)(O)O[C@@H]1[C@H](O)[C@H](OP(=O)(O)O)[C@@H](O)[C@H](O)[C@H]1O	C6H14O12P2	0
+PI4P	O=P(O)(O)OC1[C@@H](O)[C@@H](O)C(OP(=O)(O)O)[C@H](O)[C@H]1O	C6H14O12P2	2
+PI45P2	O=P(O)(O)O[C@H]1[C@H](O)[C@@H](O)[C@H](OP(=O)(O)O)[C@@H](OP(=O)(O)O)[C@H]1O	C6H15O15P3	0
+PI	O=P(O)(O)OC1[C@H](O)[C@H](O)C(O)[C@H](O)[C@H]1O	C6H13O9P	2
