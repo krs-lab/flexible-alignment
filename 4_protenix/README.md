@@ -24,6 +24,8 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 ## 1. Log
 
+Install Protenix on lab server (WS2) and BIOMIX. 
+
 ```bash
 
 # ========================================
