@@ -151,27 +151,98 @@ Protenix complete local run, with `colabfold_db` on BIOMIX through `MMseq2`.
 
 ```bash 
 
-### PROTENIX RUN: MSA with colabfold server: remote
+# ========================================
+# 	Protenix total local (BIOMIX)
+# ========================================
 
-# Prepare JSON file: 
-    # containing ligand chemical strucgture and domain AA residues 
+# ----------------------------------------
+# 	multifasta & submit job
+# ----------------------------------------
 
-# Domain AA seq: 
-    # from domain PDBs through ChmeraX
-    # Open PDB in UCSF ChimeraX; in terminal select full seq 
-    sequence chain #1/A 
-    # save as fasta 
-    save <lpg2529_l4h.fasta> alignment 1/A
+# get domain amino acid seqs with ChmeraX
+# Open PDB in UCSF ChimeraX; in terminal select full seq 
+sequence chain #1/A 
+# save as fasta 
+save <lpg2529_l4h.fasta> alignment 1/A
 
-# loading AA seq from FASTA containing dir 
-python3 make_input_v0.py dir_having_domain_fasta/ 
+# to stick to the submission dir to read and write 
+sed -i 's|^SCRIPT_DIR=.*|SCRIPT_DIR="${SLURM_SUBMIT_DIR:-$PWD}"|' submit_msa_locally_biomix.slurm
     
-# get ligand SMILES (Simplified Molecular Input Line Entry System) from PubChem 
-    # manually entered in `make_input_v0.py`
-    # PI3P:
-        # query: phosphatidylinositol 3-phosphate; Compound CID:446005
-    # PI4P: 
-        # query: phosphatidylinositol 4-phosphate; Compound CID:643965
+# submit the job 
+sbatch submit_msa_locally_biomix_v0.slurm
+
+# check msa run/completion status 
+sacct -j <jobid> --format=JobID,State,ExitCode,Elapsed,MaxRSS
+# look for status "completed" & exit code "0.0", suggestive of clean run 
+
+# ----------------------------------------
+# 	JSON script for protenix engine 
+# ----------------------------------------
+
+# ligand smiles to make ligands_smiles.tsv
+# PI3P: query: phosphatidylinositol 3-phosphate; Compound CID:446005
+# PI4P: query: phosphatidylinositol 4-phosphate; Compound CID:643965
+# PI(4,5)P2: query: phosphatidylinositol 4,5-phosphate; Compound CID:178202108
+# PI (-ve control): query: phosphatidylinositol; Compound CID:15488999
+
+# put the following dirs/files in same dir as the python script: 
+# 	fasta-seq, msa-files, ligands_smiles.tsv
+
+# then call script 
+python3 make_json_input_v1.py --fasta-dir ./fastas --ligands ./ligands_smiles.tsv --msa-dir ./msa_files -o batch.json
+
+# ----------------------------------------
+# 	call protenix engine 
+# ----------------------------------------
+
+# activate protenix env 
+source /fast_disk/visnu/miniconda3/bin/activate protenix_env
+
+# check GPU status
+nvidia-smi
+
+# call protenix engine in no hang-up mode 
+PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 nohup \
+    /fast_disk/visnu/miniconda3/envs/protenix_env/bin/protenix pred \
+    -i batch.json \
+    -o ./protenix_out \
+    --seeds 101 \
+    > protenix.log 2>&1 &
+
+# protenix will use remote server by default for MSA, if no local files found 
+
+# ----------------------------------------
+# 	get ipTMd: from protenix_out/ 
+# ----------------------------------------
+
+python3 -c '
+import csv, json, pathlib
+
+root = pathlib.Path(".")
+rows = []
+
+for p in sorted(root.rglob("*summary_confidence*sample*.json")):
+    d = json.loads(p.read_text())
+    rows.append({
+        "file": str(p.relative_to(root)),
+        "iptm": d.get("iptm"),
+        "ranking_score": d.get("ranking_score"),
+        "has_clash": d.get("has_clash"),
+        "chain_iptm": json.dumps(d.get("chain_iptm")),
+        "chain_pair_iptm": json.dumps(d.get("chain_pair_iptm")),
+    })
+
+out = pathlib.Path("all_iptm_scores.csv")
+with out.open("w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["file", "iptm", "ranking_score", "has_clash", "chain_iptm", "chain_pair_iptm"])
+    w.writeheader()
+    w.writerows(rows)
+
+print(f"Wrote {len(rows)} rows to {out}")
+'     
+```
+
+```bash 
     # PI(4,5)P2: 
         # query: phosphatidylinositol 4,5-phosphate; Compound CID:178202108
     # PI (-ve control): 
