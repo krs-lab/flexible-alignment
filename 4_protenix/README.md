@@ -9,7 +9,7 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 ---
 
-## 0. To do
+## 0. To do :white_check_mark:
 
 - [x] Install on lab server (WS2) 
 - [x] Test run on WS2: MSA remote 
@@ -22,7 +22,7 @@ Protenix predictions to rank which protein domains show promising ipTM scores ag
 
 ---
 
-## 1. Log
+## 1. Log :white_check_mark:
 
 **Install** Protenix on lab server (WS2) and BIOMIX. 
 
@@ -245,37 +245,14 @@ print(f"Wrote {len(rows)} rows to {out}")
 '     
 ```
 
-## 2. Where it runs
+## 2. Where it runs :white_check_mark:
 
 | Machine | Path | Notes |
 |---|---|---|
 | Lab server (WS2) | `/fast_disk/visnu/protenix` | RTX 4070 Ti SUPER (16 GB VRAM), no sudo |
-| UD HPC | `<path on cluster>` | fallback for large batches (SLURM) |
-
-## 3. Environment
-
-```bash
-conda create -p /fast_disk/visnu/protenix_env python=3.11 -y
-conda activate /fast_disk/visnu/protenix_env
-git clone https://github.com/bytedance/protenix.git
-cd protenix
-pip install -e .
-```
-- Protenix version / commit: `85767b8`
-- Python: `Python 3.11.11`
-- PyTorch / CUDA: `2.7.1+cu126 12.6`
-- NVIDIA driver: `580.178.04, NVIDIA GeForce RTX 4070 Ti SUPER`
-- Model checkpoint used: `Protenix v2.0.0 official pretrained weights`
-- Weights / data location: `/fast_disk/visnu/Protenix/`
-
-Quick check that the GPU is visible:
-
-```bash
-python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
-```
 
 
-## 12. References
+## 3. References :white_check_mark:
 
 - Chen X. et al. Protenix - Advancing Structure Prediction Through a Comprehensive AlphaFold3 Reproduction. bioRxiv (2025). https://doi.org/10.1101/2025.01.08.631967
 - Protenix: https://github.com/bytedance/protenix
